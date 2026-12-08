@@ -1,162 +1,359 @@
-
-
 # 🎧 UK Top 50 Playlist Intelligence
 
-### Market structure, artist diversity & content localisation - an interactive analytics dashboard
+### Market Structure, Artist Diversity & Content Localisation Analysis
 
-*Built for **Atlantic Recording Corporation** management | by **{{Abhinav Tripathi}}***
+An interactive music analytics project exploring the UK Top 50 playlist through market structure, artist dominance, collaboration patterns, content characteristics and geographical representation.
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)]({{STREAMLIT_URL}})
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)]({{GITHUB_URL}})
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?logo=linkedin&logoColor=white)]({{LINKEDIN_URL}})
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)
-![Plotly](https://img.shields.io/badge/Plotly-3D%20Charts-3F4F75?logo=plotly&logoColor=white)
-
-[🚀 Open the live dashboard]({{STREAMLIT_URL}})
-Connect on LinkedIn ({{LINKEDIN_URL}})**
-
-</div>
+**Developed by:** Abhinav Tripathi  
+**Institution:** Babu Banarasi Das (BBD) University, Lucknow  
+**Project Focus:** Data Analytics | Music Industry Intelligence | Business Insights  
+**Prepared for:** Atlantic Recording Corporation
 
 ---
 
-## ✨ Overview
+## 🚀 Project Overview
 
-The UK music market is globally influential but culturally distinct. This project turns **555 daily snapshots of the UK Top 50 playlist** (27,750 playlist slots, 838 songs, 356 artists, 18 May 2024 - 27 Nov 2025) into a decision-ready view of how the market is structured:
+The UK music market is one of the most influential music markets in the world, with a unique combination of domestic talent and international artists.
 
-* Who dominates the chart, and how concentrated is it?
-* Is the UK chart domestic or international?
-* How do collaborations, explicit content, single-vs-album releases and track length relate to chart presence?
+This project analyses daily snapshots of the UK Top 50 playlist to understand how artists, songs and different types of music content perform over time.
 
-It ships as a **secure, light-themed Streamlit dashboard with a 3D explorer**, a reproducible analysis pipeline, a **research paper** and an **executive summary**.
+Using Python, data analytics, statistical techniques and interactive visualisations, the project transforms raw playlist data into meaningful business insights.
 
-## 🔎 Key findings
+The analysis focuses on questions such as:
 
-| | Finding |
+- Which artists dominate the UK Top 50 playlist?
+- How concentrated or diverse is the music market?
+- What proportion of the chart is occupied by UK and international artists?
+- How do solo performances compare with collaborations?
+- What is the relationship between explicit content and chart performance?
+- How do singles and album tracks differ in chart presence?
+- Which songs and artists maintain their positions for longer periods?
+
+The final solution includes a reproducible data analysis pipeline, an interactive Streamlit dashboard, a research paper and an executive summary.
+
+---
+
+## 📊 Dataset Overview
+
+The project uses the UK Top 50 playlist dataset containing daily chart snapshots.
+
+| Dataset Information | Details |
 |---|---|
-| 🏁 **Open but top-heavy** | 356 artists, ~48 different artists per day; HHI = 116. Taylor Swift alone holds 6.1% of credits, the top 10 hold 22.8% |
-| 🇬🇧 **UK share is falling** | Domestic share of classified slots fell from ~45% (Q2 2024) to ~15% (Q4 2025); UK acts hold 19% of Top-10 slots vs 28% of positions 26-50 |
-| 💿 **Singles lead the top** | Singles are 54% of Top-10 slots and stay about twice as long per song as album tracks (53.8 vs 25.0 days) |
-| 🤝 **UK collaborations last** | 23% of UK slots are collaborations (vs 7.5% international), e.g. *Prada*, *Sprinter* |
-| 🔞 **Explicit is mainstream** | 32% of slots, 40% of the Top 10; but explicit songs have shorter chart lives (25.7 vs 38.3 days) |
-| 🎄 **Seasonality** | Christmas / seasonal catalogue filled ~57% of December 2024 slots |
+| Total Raw Records | 27,800 |
+| Cleaned Playlist Records | 27,750 |
+| Unique Songs | 838 |
+| Unique Artists | 356 |
+| Daily Snapshots | 555 |
+| Data Start Date | 18 May 2024 |
+| Data End Date | 27 November 2025 |
+| Total Dataset Columns | 10 |
 
-<p align="center">
-  <img src="reports/figures/fig3_origin_trend.png" width="48%" alt="Domestic vs international mix over time">
-  <img src="reports/figures/fig1_top_artists.png" width="48%" alt="Top artists by share of credits">
-</p>
-<p align="center">
-  <img src="reports/figures/fig6_network.png" width="70%" alt="Artist collaboration network">
-</p>
+**Dataset attributes include:**
 
-## 🧩 Dashboard features
+`date`, `position`, `song`, `artist`, `popularity`, `duration_ms`, `album_type`, `total_tracks`, `is_explicit`, `album_cover_url`.
 
-| Tab | What you get |
+---
+
+## 🔍 Key Business Findings
+
+The analysis identifies several important patterns in the UK music market.
+
+| Area | Key Finding |
 |---|---|
-| 📊 **Overview** | Domestic vs international mix, origin by rank, home countries, concentration & diversity trends |
-| 👑 **Artists** | Top-10 artwork cards, leaderboard with album art, Lorenz curve, artist timelines |
-| 🤝 **Collaboration** | Solo vs collab, collaboration by rank, interactive network, strongest partnerships |
-| 🔞 **Explicit** | Explicit vs clean by rank / position / time, profile tables, seasonality note |
-| 💿 **Album & Release** | Single / album / compilation, album-size profile, trends |
-| ⏱️ **Duration** | Distribution, buckets, duration vs popularity |
-| 🎵 **Songs** | **Time machine** (Top 10 with artwork on any day), song longevity, daily churn |
-| 🧊 **3D Explorer** | Rotatable 3D artist universe, song universe, month x rank surface and collaboration network |
-| 📘 **Methodology** | KPI definitions, data-quality log, artist-country mapping |
+| Artist Diversity | 356 unique artists appear across the analysed period. |
+| Market Concentration | Period-level Artist HHI is approximately 116. |
+| Artist Dominance | Taylor Swift accounts for approximately 6.1% of artist credits. |
+| UK Representation | Domestic artist share shows a declining trend during the analysed period. |
+| Collaboration | Approximately 17.7% of playlist slots feature collaborations. |
+| Explicit Content | Around 32% of playlist slots contain explicit content. |
+| Release Format | Singles account for approximately 54% of Top 10 playlist slots. |
+| Seasonality | Christmas and seasonal catalogue occupies a significant share of December 2024 playlist slots. |
 
-**Also included:** 🔐 login page with hashed passwords and admin / viewer roles · sidebar filters (date range, artist, solo vs collaboration, album type, origin, explicit, rank cut-off) · 🎨 light theme with 3D hover effects · ⬇️ CSV export for admins.
+*Note: These findings are based on the analysed dataset and the methodology documented in the research paper.*
 
-## 📐 KPIs
+---
 
-| KPI | Definition |
+## 📈 Dashboard Features
+
+The project provides an interactive Streamlit dashboard with dedicated analytical sections.
+
+| Dashboard Section | Features |
 |---|---|
-| **Artist Concentration Index** | Herfindahl-Hirschman Index of artist shares x 10,000 (appearance = one artist credited on one slot) |
-| **Unique Artist Count** | Distinct artists in the selection |
-| **Collaboration Ratio** | Share of slots with 2+ credited artists |
-| **Explicit Content Share** | Share of slots flagged explicit |
-| **Single vs Album Ratio** | Single slots / (album + compilation slots) |
-| **Content Variety Index** | Mean normalised Shannon entropy of artist, release format, explicitness, duration bucket and collaboration type |
+| Overview | Market overview, artist distribution, domestic and international representation. |
+| Artists | Top artists, artist leaderboard, concentration analysis and artist timelines. |
+| Collaboration | Solo vs collaboration comparison, collaboration trends and artist network. |
+| Explicit Content | Explicit vs clean content distribution and chart-position analysis. |
+| Album & Release | Single, album and compilation analysis. |
+| Duration | Track duration distribution and popularity comparison. |
+| Songs | Daily Top 10 time machine, song longevity and chart movement. |
+| 3D Explorer | Interactive 3D artist and song visualisations. |
+| Methodology | KPI definitions, data quality information and artist-country mapping. |
 
-## 🚀 Quick start
+### Interactive Dashboard Capabilities
 
-```bash
-git clone {{GITHUB_URL}}.git
-cd uk-top50-analysis
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-streamlit run app.py
+- Date range filtering
+- Artist selection
+- Solo and collaboration filtering
+- Album type filtering
+- Domestic and international filtering
+- Explicit and clean content filtering
+- Chart rank filtering
+- Interactive charts and visualisations
+- CSV export for authorised administrators
+
+---
+
+## 📐 Key Performance Indicators (KPIs)
+
+The project uses analytical KPIs to measure artist diversity, content distribution and market structure.
+
+| KPI | Description |
+|---|---|
+| Artist Concentration Index | Measures the concentration of artist appearances using the Herfindahl-Hirschman Index (HHI). |
+| Unique Artist Count | Measures the number of distinct artists in the selected dataset. |
+| Collaboration Ratio | Measures the percentage of playlist slots containing multiple credited artists. |
+| Explicit Content Share | Measures the proportion of playlist slots marked as explicit. |
+| Single vs Album Ratio | Compares single releases with album and compilation tracks. |
+| Content Variety Index | Measures content diversity using normalised Shannon entropy across selected characteristics. |
+
+These KPIs help understand the balance between popular artists, emerging talent and different content formats.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Data processing and analysis |
+| Pandas | Data cleaning and manipulation |
+| NumPy | Numerical computations |
+| Matplotlib | Static data visualisations |
+| Plotly | Interactive charts and 3D visualisations |
+| Streamlit | Interactive dashboard development |
+| NetworkX | Artist collaboration network analysis |
+| SQLite | Local data storage and related application functionality |
+| Pytest | Automated testing |
+| Git & GitHub | Version control and project hosting |
+
+---
+
+## ⚙️ Project Workflow
+
+The project follows a structured data analytics workflow.
+
+1. **Data Collection:** Load the UK Top 50 playlist dataset.
+2. **Data Validation:** Identify missing values, duplicates and inconsistent records.
+3. **Data Cleaning:** Standardise dates, artist names and data formats.
+4. **Exploratory Data Analysis:** Understand playlist patterns and distributions.
+5. **Artist Analysis:** Measure artist dominance and diversity.
+6. **Collaboration Analysis:** Identify solo and multi-artist performances.
+7. **Content Analysis:** Examine explicit content, album types and track duration.
+8. **KPI Calculation:** Generate important market performance indicators.
+9. **Visualisation:** Build interactive charts and analytical views.
+10. **Dashboard Development:** Integrate analytical outputs into Streamlit.
+11. **Reporting:** Prepare research findings and executive recommendations.
+
+---
+
+## 📁 Project Structure
+
+```text
+uk-top50-analysis-dashboard/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+├── src/
+│   ├── auth.py
+│   ├── config.py
+│   ├── data_cleaning.py
+│   ├── kpis.py
+│   ├── charts.py
+│   ├── charts3d.py
+│   └── filters.py
+│
+├── scripts/
+│   ├── run_pipeline.py
+│   └── make_password_hash.py
+│
+├── data/
+│   ├── raw/
+│   └── reference/
+│       └── artist_country.csv
+│
+├── reports/
+│   ├── research_paper.md
+│   ├── executive_summary.md
+│   ├── figures/
+│   └── tables/
+│
+├── tests/
+│
+├── docs/
+│   └── PROJECT_PHASES.md
+│
+└── .streamlit/
+    └── config.toml
 ```
 
-Regenerate cleaned data, KPI JSON, tables and static figures (needs `matplotlib`), and run the tests:
+---
+
+## 💻 Installation & Local Setup
+
+Follow these steps to run the project on your local machine.
+
+### 1. Clone the repository
 
 ```bash
-pip install matplotlib pytest
+git clone https://github.com/abhinav9721/uk-top50-analysis-dashboard.git
+```
+
+### 2. Open the project directory
+
+```bash
+cd uk-top50-analysis-dashboard
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 4. Activate the virtual environment
+
+**Windows PowerShell:**
+
+```powershell
+.venv\Scripts\activate
+```
+
+**Linux / macOS:**
+
+```bash
+source .venv/bin/activate
+```
+
+### 5. Install dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 6. Run the data analysis pipeline
+
+```bash
 python scripts/run_pipeline.py
+```
+
+### 7. Run automated tests
+
+```bash
 python -m pytest -q
 ```
 
-## 🔐 Login and user accounts
+### 8. Launch the Streamlit dashboard
 
-The app opens on a login page. With no configuration it runs in **demo mode** using the public demo account
-`demo` / `atlantic123`. Because that password is in this repository, **set real users before sharing a deployed link**:
-
-1. Create a hash for each user (password typed hidden, never stored):
-   ```bash
-   python scripts/make_password_hash.py --user priya --name "Priya Sharma" --role admin
-   ```
-2. Paste the printed block into `.streamlit/secrets.toml` (git-ignored) or, on Streamlit Community Cloud, into **App settings -> Secrets**. Format: `.streamlit/secrets.toml.example`.
-3. Roles: `admin` can download filtered data, `viewer` is read-only.
-
-Passwords are salted PBKDF2-SHA256 hashes; five wrong attempts lock the form for 60 seconds per browser session. This is a lightweight gate, not enterprise single sign-on.
-
-## ☁️ Deploy on Streamlit Community Cloud
-
-1. Push this folder to GitHub (`git init`, `git add .`, `git commit -m "UK Top 50 dashboard"`, `git remote add origin {{GITHUB_URL}}.git`, `git push -u origin main`).
-2. Open <https://share.streamlit.io>, sign in with GitHub and click **New app**.
-3. Select the repository, branch `main`, main file `app.py`, then **Deploy**.
-4. Add your user accounts under **Settings -> Secrets** (see above).
-5. Album artwork is loaded from the image URLs in the data, so the app needs internet access.
-
-## 🗂️ Repository layout
-
-```
-app.py                          Streamlit dashboard (login gate + 9 tabs)
-src/auth.py                     login page, password hashing, roles
-src/data_cleaning.py            validation, artist parsing, origin mapping
-src/kpis.py                     all metrics and KPIs
-src/charts.py                   2D Plotly figures
-src/charts3d.py                 3D figures (Scatter3d / Surface)
-src/filters.py                  sidebar filter logic
-scripts/run_pipeline.py         cleaned data, tables, figures, KPI JSON
-scripts/make_password_hash.py   create hashes for user accounts
-tests/                          unit tests (cleaning, KPIs, filters, auth, 3D helpers)
-data/raw/                       source CSV
-data/reference/artist_country.csv   artist -> home country mapping (EDITABLE)
-reports/                        research paper, executive summary (md + docx), figures, tables
-docs/PROJECT_PHASES.md          11-phase project tracker
+```bash
+streamlit run app.py
 ```
 
-## 🧪 Method in brief
+The dashboard will normally open at:
 
-* **Validation:** dates parsed, one duplicate snapshot (1 Mar 2025) resolved, 4 missing days logged, popularity = 0 treated as missing.
-* **Artists:** collaborations split on ` & `; five acts with `&` / `,` in their name are protected; spelling variants merged.
-* **Origin (domestic vs international):** manual artist-to-country table (356 artists; 31 unknown, 13 medium confidence). Please verify `data/reference/artist_country.csv` - correcting it updates every origin figure.
-* Full details, figures and recommendations: [`reports/research_paper.md`](reports/research_paper.md) and [`reports/executive_summary.md`](reports/executive_summary.md).
+`http://localhost:8501`
+
+---
+
+## ☁️ Streamlit Cloud Deployment
+
+The dashboard can be deployed using Streamlit Community Cloud.
+
+1. Upload the complete project repository to GitHub.
+2. Visit [Streamlit Community Cloud](https://share.streamlit.io/).
+3. Sign in using your GitHub account.
+4. Select **Create App**.
+5. Choose the repository `uk-top50-analysis-dashboard`.
+6. Select the `main` branch.
+7. Set the main file path to `app.py`.
+8. Click **Deploy**.
+
+After successful deployment, the dashboard will be accessible through its public Streamlit URL.
+
+---
+
+## 🔐 Authentication & Security
+
+The dashboard includes a lightweight login system with administrator and viewer roles.
+
+- Passwords are stored as salted PBKDF2-SHA256 hashes.
+- Administrator users can access authorised CSV export functionality.
+- Viewer users have read-only dashboard access.
+- Failed login attempts are temporarily restricted.
+- Sensitive configuration and user credentials should be stored in Streamlit Secrets.
+
+**Important:** The repository's demo credentials are intended only for testing. Configure private user credentials before sharing a deployed application. Never upload `.streamlit/secrets.toml` or real passwords to GitHub.
+
+---
+
+## 📚 Research & Documentation
+
+The project also includes supporting documentation:
+
+- **Research Paper:** Detailed explanation of the analytical approach, methodology, findings and limitations.
+- **Executive Summary:** Important findings and business insights in a concise format.
+- **Data Quality Report:** Information about missing dates, duplicate records and cleaning decisions.
+- **Project Phase Tracker:** Development progress and implementation details.
+- **Visualisation Reports:** Static charts and analytical figures generated through the pipeline.
+
+---
 
 ## ⚠️ Limitations
 
-* The dataset is UK-only, so differences between the UK and US markets are **not** tested.
-* No stream counts: playlist position and a 0-100 popularity score are proxies.
-* Collaborations are detected from the artist field only; one December and 18 months of data make trends indicative.
+- The analysis is based on UK playlist data only; direct comparison with the US market is not established.
+- Streaming counts are not available, so playlist positions and popularity scores are used as performance indicators.
+- Artist-country classification depends on a manually maintained reference mapping.
+- Collaboration detection depends on the credited artist field.
+- The analysed period is limited to the available dataset.
 
-## 👤 Author
+These limitations are considered when interpreting the findings.
 
-**{{Abhinav Tripathi}}**
-**{{ BBD University, Lucknow}}**
-[![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?logo=github)]({{GITHUB_URL}})
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?logo=linkedin&logoColor=white)]({{LINKEDIN_URL}})
-[![Live App](https://img.shields.io/badge/Streamlit-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)]({{STREAMLIT_URL}})
+---
 
-*If this project helped you, consider giving the repository a ⭐.*
-#   u k - t o p 5 0 - a n a l y s i s - d a s h b o a r d 
- 
- 
+## 🎯 Project Outcomes
+
+This project demonstrates how data analytics can be applied to music industry data to generate meaningful insights.
+
+The final outcome is a reproducible analytical solution that combines:
+
+- Data cleaning and preprocessing
+- Exploratory data analysis
+- Statistical KPI development
+- Artist and collaboration analysis
+- Interactive data visualisation
+- Streamlit dashboard development
+- Research documentation and business reporting
+
+---
+
+## 👨‍💻 Author
+
+**Abhinav Tripathi**
+
+B.Tech – Computer Science & Engineering (Artificial Intelligence)  
+Babu Banarasi Das (BBD) University, Lucknow
+
+**Areas of Interest:** Data Analytics | Data Science | Machine Learning | Python | Business Intelligence
+
+- GitHub: [abhinav9721](https://github.com/abhinav9721)
+- Project Repository: [UK Top 50 Analysis Dashboard](https://github.com/abhinav9721/uk-top50-analysis-dashboard)
+- LinkedIn: [https://www.linkedin.com/in/abhinav-tripathi97?utm_source=share_via&utm_content=profile&utm_medium=member_android]
+- Live Dashboard: [Add your Streamlit URL after deployment]
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
+
+**Thank you for visiting this project.**
