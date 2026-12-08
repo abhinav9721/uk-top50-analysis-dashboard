@@ -1,0 +1,130 @@
+{
+  "days": 555,
+  "slots": 27750,
+  "unique_songs": 838,
+  "artist_concentration_index": 116.40495172340401,
+  "unique_artist_count": 356,
+  "collaboration_ratio": 0.1774054054054054,
+  "explicit_content_share": 0.32032432432432434,
+  "single_vs_album_ratio": 0.659788264848376,
+  "content_variety_index": 0.7804156285813573,
+  "cr1": 0.06077251722033307,
+  "cr5": 0.1531374429621879,
+  "cr10": 0.22812218443921295,
+  "top_artist": "Taylor Swift",
+  "gini": 0.6766903488086922,
+  "avg_daily_hhi": 386.6266673299379,
+  "avg_daily_cr5": 0.26906343060744464,
+  "diversity_score": 0.7804161564007441,
+  "avg_unique_artists_per_day": 48.49189189189189,
+  "cvi_components": {
+    "Artist": 0.8507764907870818,
+    "Release format": 0.6279577712796365,
+    "Explicitness": 0.9047337997438534,
+    "Duration": 0.8442420649949189,
+    "Collaboration": 0.6743680161012955
+  },
+  "collab_collab_ratio_slots": 0.1774054054054054,
+  "collab_collab_ratio_songs": 0.16348448687350836,
+  "collab_avg_artists_per_slot": 1.240115336096594,
+  "collab_avg_artists_per_collab": 2.3532398943733495,
+  "collab_max_artists_on_track": 3,
+  "fmt_single_share_slots": 0.3975135135135135,
+  "fmt_single_share_songs": 0.28758949880668255,
+  "fmt_single_to_album_ratio": 0.659788264848376,
+  "fmt_median_album_size": 12.0,
+  "dur_mean_min": 3.2892394930930933,
+  "dur_median_min": 3.1082666666666667,
+  "dur_short_form_share": 0.14515315315315316,
+  "dur_long_form_share": 0.06061261261261261,
+  "expl_explicit_share_slots": 0.32032432432432434,
+  "expl_explicit_share_songs": 0.40930787589498807,
+  "origin_domestic_share": 0.25568331762488217,
+  "origin_international_share": 0.6990009425070688,
+  "origin_mixed_share": 0.04531573986804901,
+  "origin_classified_coverage": 0.9558558558558559,
+  "avg_popularity": 87.21337002969508,
+  "network": {
+    "nodes": 158,
+    "edges": 141,
+    "components": 43,
+    "largest_component": 19,
+    "hubs": [
+      [
+        "The Weeknd",
+        7
+      ],
+      [
+        "Central Cee",
+        6
+      ],
+      [
+        "Chase & Status",
+        6
+      ],
+      [
+        "Jung Kook",
+        5
+      ],
+      [
+        "Sonny Fodera",
+        5
+      ]
+    ]
+  },
+  "origin_profile": [
+    {
+      "origin": "Domestic (UK)",
+      "slots": 6782,
+      "avg_position": 27.245,
+      "avg_popularity": 84.212,
+      "explicit_share": 0.202,
+      "collab_ratio": 0.23,
+      "single_share": 0.473
+    },
+    {
+      "origin": "International",
+      "slots": 18541,
+      "avg_position": 24.623,
+      "avg_popularity": 88.747,
+      "explicit_share": 0.367,
+      "collab_ratio": 0.075,
+      "single_share": 0.292
+    },
+    {
+      "origin": "Mixed (UK x Intl)",
+      "slots": 1202,
+      "avg_position": 24.46,
+      "avg_popularity": 85.622,
+      "explicit_share": 0.486,
+      "collab_ratio": 1.0,
+      "single_share": 0.993
+    }
+  ],
+  "quality": {
+    "raw_rows": 27800,
+    "unparseable_dates": 0,
+    "invalid_position_rows": 0,
+    "exact_duplicate_rows_removed": 12,
+    "duplicate_snapshot_dates": [
+      "2025-03-01"
+    ],
+    "duplicate_snapshot_rows_removed": 38,
+    "date_min": "2024-05-18",
+    "date_max": "2025-11-27",
+    "days_expected": 559,
+    "days_present": 555,
+    "missing_dates": [
+      "2025-03-14",
+      "2025-03-25",
+      "2025-07-11",
+      "2025-08-13"
+    ],
+    "days_not_50_entries": 0,
+    "popularity_zero_rows": 136,
+    "various_artists_rows": 5,
+    "single_with_multiple_tracks_rows": 1702,
+    "clean_rows": 27750,
+    "unique_songs": 838
+  }
+}

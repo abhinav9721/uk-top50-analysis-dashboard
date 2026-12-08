@@ -1,0 +1,5 @@
+duration_bucket,slots,avg_position,avg_popularity,top10_share,explicit_share,slot_share
+Short (< 2:30),4028,25.695,87.978,0.195,0.426,0.145
+Standard (2:30-3:30),13022,25.262,86.966,0.195,0.258,0.469
+Long (3:30-4:30),9018,24.933,87.566,0.231,0.325,0.325
+Extended (> 4:30),1682,29.917,85.388,0.087,0.527,0.061

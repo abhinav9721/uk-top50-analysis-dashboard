@@ -1,0 +1,4 @@
+origin,slots,avg_position,avg_popularity,explicit_share,collab_ratio,single_share
+Domestic (UK),6782,27.245,84.212,0.202,0.23,0.473
+International,18541,24.623,88.747,0.367,0.075,0.292
+Mixed (UK x Intl),1202,24.46,85.622,0.486,1.0,0.993

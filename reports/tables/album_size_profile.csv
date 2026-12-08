@@ -1,0 +1,6 @@
+album_size_bucket,slots,unique_songs,avg_position,avg_popularity,top10_share,slot_share
+1 track,9329,189,21.519,88.109,0.287,0.336
+2-6 (EP length),1663,53,25.452,86.334,0.188,0.06
+7-12,5105,175,26.348,87.456,0.187,0.184
+13-20,9603,308,27.959,87.219,0.147,0.346
+21+ (deluxe / catalogue),2050,167,30.024,83.08,0.092,0.074
