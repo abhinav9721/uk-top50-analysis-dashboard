@@ -1,4 +1,4 @@
-<div align="center">
+
 
 # 🎧 UK Top 50 Playlist Intelligence
 
@@ -157,5 +157,6 @@ docs/PROJECT_PHASES.md          11-phase project tracker
 [![Live App](https://img.shields.io/badge/Streamlit-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)]({{STREAMLIT_URL}})
 
 *If this project helped you, consider giving the repository a ⭐.*
-#   u k - t o p 5 0 - a n a l y s i s - d a s h b o a r d  
+#   u k - t o p 5 0 - a n a l y s i s - d a s h b o a r d 
+ 
  
