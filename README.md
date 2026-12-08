@@ -350,7 +350,7 @@ Babu Banarasi Das (BBD) University, Lucknow
 - GitHub: [abhinav9721](https://github.com/abhinav9721)
 - Project Repository: [UK Top 50 Analysis Dashboard](https://github.com/abhinav9721/uk-top50-analysis-dashboard)
 - LinkedIn: [https://www.linkedin.com/in/abhinav-tripathi97?utm_source=share_via&utm_content=profile&utm_medium=member_android]
-- Live Dashboard: [Add your Streamlit URL after deployment]
+- Live Dashboard: [https://uk-top50-analysis-dashboard-nedomnhdesasavmzytphka.streamlit.app/]
 
 ---
 
